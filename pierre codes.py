@@ -1,24 +1,21 @@
-import random
+
+from collections import Counter
 
 
-def roll_dice(amount: int) -> int:
-    return sum(random.randint(1, 6) for _ in range(amount))
+def text_analyzer(text: str):
+    # Filter out spaces and punctuation, convert to lowercase
+    clean_text = [char.lower() for char in text if char.isalnum()]
+    frequencies = Counter(clean_text)
+
+    print(f'Analyzing: "{text}"\n')
+    print(f"{'Letter':<8} | {'Count':<5} | Frequency Graph")
+    print("-" * 45)
+
+    # Sort alphabetically by letter
+    for letter, count in sorted(frequencies.items()):
+        graph = "*" * count
+        print(f"{letter:<8} | {count:<5} | {graph}")
 
 
-def resolve_action(score: int) -> str:
-    match score:
-        case s if s >= 25:
-            return "Critical Hit! Enemy destroyed."
-        case s if 15 <= s < 25:
-            return "Direct Hit! Heavy damage dealt."
-        case s if 8 <= s < 15:
-            return "Glancing blow. Minor damage."
-        case _:
-            return "Miss! The enemy countered."
-
-
-# Roll 5 dice and get the total
-total_score = roll_dice(5)
-
-print(f"Total Roll: {total_score}")
-print(f"Outcome: {resolve_action(total_score)}")
+sample_phrase = "Python 3.10 match-case is awesome!"
+text_analyzer(sample_phrase)
